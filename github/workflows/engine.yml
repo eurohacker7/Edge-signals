@@ -1,0 +1,37 @@
+name: signal-engine
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: engine
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Restore the saved signals
+        run: |
+          git fetch --depth=1 origin data || true
+          git checkout FETCH_HEAD -- signals.json stats.json 2>/dev/null && mkdir -p data && mv signals.json stats.json data/ || true
+      - name: Run the engine
+        env:
+          OANDA_TOKEN: ${{ secrets.OANDA_TOKEN }}
+          OANDA_HOST: ${{ secrets.OANDA_HOST }}
+          TWELVEDATA_KEY: ${{ secrets.TWELVEDATA_KEY }}
+          PROVIDER_XAUUSD: ${{ vars.PROVIDER_XAUUSD }}
+          CODE_XAUUSD: ${{ vars.CODE_XAUUSD }}
+        run: python run.py
+      - name: Publish results
+        run: |
+          mkdir /tmp/pub && cp data/*.json /tmp/pub/ && (cp backtest.json /tmp/pub/ 2>/dev/null || true)
+          cd /tmp/pub && git init -q && git checkout -q -b data && git add . \
+            && git -c user.name=signal-bot -c user.email=bot@users.noreply.github.com commit -qm "update" \
+            && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data
