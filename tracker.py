@@ -52,7 +52,10 @@ def update(signals, m5_by_symbol):
 def _close(s, status, t, price=None):
     s["status"] = status
     s["closed_at"] = t
-    s["r"] = round(s["rr"], 2) if status == "won" else (-1.0 if status == "lost" else 0.0)
+    base = s["rr"] if status == "won" else (-1.0 if status == "lost" else 0.0)
+    risk = abs(s["entry"] - s["sl"]) or 1e-9
+    cost = C.COST.get(s["symbol"], 0.0) / risk if status in ("won", "lost") else 0.0
+    s["r"] = round(base - cost, 2)
 
 
 def stats(signals):

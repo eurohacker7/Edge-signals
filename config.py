@@ -8,6 +8,9 @@ ENABLED = ["XAUUSD", "BTCUSD"]
 
 MIN_RR = 3.0                # minimum reward : risk (1:3)
 MAX_SL_PIPS = {"XAUUSD": 50}          # 50 pips = $5.00 on gold
+MIN_SL_PIPS = {"XAUUSD": 20}          # tiny stops are just noise + spread: at least $2 on gold
+MIN_SL_PCT = 0.20                    # BTC: stop at least 0.20% of price
+COST = {"XAUUSD": 0.30, "BTCUSD": 12.0}   # spread+slippage per trade in price units, charged in R
 MAX_SL_PCT = {"scalp": 0.8, "intraday": 1.5, "swing": 2.5}   # for BTC, % of price
 MIN_BIAS = 2.0              # higher-timeframe agreement needed (max 6)
 MIN_SCORE = 8.0             # publish threshold
