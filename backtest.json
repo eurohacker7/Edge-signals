@@ -1,0 +1,222 @@
+{
+ "BTCUSD": {
+  "all": {
+   "trades": 44,
+   "wins": 3,
+   "losses": 41,
+   "win_rate": 6.8,
+   "avg_r": -0.6,
+   "total_r": -26.3
+  },
+  "by_symbol": {
+   "BTCUSD": {
+    "trades": 44,
+    "wins": 3,
+    "losses": 41,
+    "win_rate": 6.8,
+    "avg_r": -0.6,
+    "total_r": -26.3
+   }
+  },
+  "by_strategy": {
+   "CRT": {
+    "trades": 41,
+    "wins": 3,
+    "losses": 38,
+    "win_rate": 7.3,
+    "avg_r": -0.57,
+    "total_r": -23.3
+   },
+   "APA": {
+    "trades": 4,
+    "wins": 0,
+    "losses": 4,
+    "win_rate": 0.0,
+    "avg_r": -1.0,
+    "total_r": -4.0
+   },
+   "MSNR": {
+    "trades": 10,
+    "wins": 1,
+    "losses": 9,
+    "win_rate": 10.0,
+    "avg_r": -0.33,
+    "total_r": -3.3
+   },
+   "Judas swing": {
+    "trades": 4,
+    "wins": 0,
+    "losses": 4,
+    "win_rate": 0.0,
+    "avg_r": -1.0,
+    "total_r": -4.0
+   },
+   "VWAP bounce": {
+    "trades": 2,
+    "wins": 1,
+    "losses": 1,
+    "win_rate": 50.0,
+    "avg_r": 1.23,
+    "total_r": 2.5
+   },
+   "SLP": {
+    "trades": 1,
+    "wins": 0,
+    "losses": 1,
+    "win_rate": 0.0,
+    "avg_r": -1.0,
+    "total_r": -1.0
+   }
+  },
+  "by_horizon": {
+   "scalp": {
+    "trades": 28,
+    "wins": 3,
+    "losses": 25,
+    "win_rate": 10.7,
+    "avg_r": -0.37,
+    "total_r": -10.3
+   },
+   "intraday": {
+    "trades": 13,
+    "wins": 0,
+    "losses": 13,
+    "win_rate": 0.0,
+    "avg_r": -1.0,
+    "total_r": -13.0
+   },
+   "swing": {
+    "trades": 3,
+    "wins": 0,
+    "losses": 3,
+    "win_rate": 0.0,
+    "avg_r": -1.0,
+    "total_r": -3.0
+   }
+  },
+  "unfilled": 4,
+  "symbol": "BTCUSD",
+  "from": 1733561400,
+  "to": 1796676000,
+  "signals_generated": 49,
+  "note": "Backtest on past prices. Past results do not guarantee future results."
+ },
+ "XAUUSD": {
+  "all": {
+   "trades": 173,
+   "wins": 34,
+   "losses": 139,
+   "win_rate": 19.7,
+   "avg_r": 0.55,
+   "total_r": 95.2
+  },
+  "by_symbol": {
+   "XAUUSD": {
+    "trades": 173,
+    "wins": 34,
+    "losses": 139,
+    "win_rate": 19.7,
+    "avg_r": 0.55,
+    "total_r": 95.2
+   }
+  },
+  "by_strategy": {
+   "CRT": {
+    "trades": 161,
+    "wins": 33,
+    "losses": 128,
+    "win_rate": 20.5,
+    "avg_r": 0.64,
+    "total_r": 103.2
+   },
+   "VWAP bounce": {
+    "trades": 5,
+    "wins": 0,
+    "losses": 5,
+    "win_rate": 0.0,
+    "avg_r": -1.0,
+    "total_r": -5.0
+   },
+   "Momentum": {
+    "trades": 1,
+    "wins": 0,
+    "losses": 1,
+    "win_rate": 0.0,
+    "avg_r": -1.0,
+    "total_r": -1.0
+   },
+   "Judas swing": {
+    "trades": 7,
+    "wins": 2,
+    "losses": 5,
+    "win_rate": 28.6,
+    "avg_r": 4.23,
+    "total_r": 29.6
+   },
+   "MSNR": {
+    "trades": 6,
+    "wins": 1,
+    "losses": 5,
+    "win_rate": 16.7,
+    "avg_r": 1.86,
+    "total_r": 11.2
+   },
+   "SLP": {
+    "trades": 1,
+    "wins": 0,
+    "losses": 1,
+    "win_rate": 0.0,
+    "avg_r": -1.0,
+    "total_r": -1.0
+   },
+   "APA": {
+    "trades": 2,
+    "wins": 1,
+    "losses": 1,
+    "win_rate": 50.0,
+    "avg_r": 1.0,
+    "total_r": 2.0
+   },
+   "30-min range breakout": {
+    "trades": 2,
+    "wins": 0,
+    "losses": 2,
+    "win_rate": 0.0,
+    "avg_r": -1.0,
+    "total_r": -2.0
+   }
+  },
+  "by_horizon": {
+   "scalp": {
+    "trades": 112,
+    "wins": 27,
+    "losses": 85,
+    "win_rate": 24.1,
+    "avg_r": 0.53,
+    "total_r": 59.5
+   },
+   "intraday": {
+    "trades": 43,
+    "wins": 5,
+    "losses": 38,
+    "win_rate": 11.6,
+    "avg_r": 0.18,
+    "total_r": 7.9
+   },
+   "swing": {
+    "trades": 18,
+    "wins": 2,
+    "losses": 16,
+    "win_rate": 11.1,
+    "avg_r": 1.55,
+    "total_r": 27.9
+   }
+  },
+  "unfilled": 13,
+  "symbol": "XAUUSD",
+  "from": 1733561400,
+  "to": 1796676000,
+  "signals_generated": 188,
+  "note": "Backtest on past prices. Past results do not guarantee future results."
+ }
+}
