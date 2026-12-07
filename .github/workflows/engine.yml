@@ -21,7 +21,7 @@ jobs:
         run: |
           git fetch --depth=1 origin data || true
           mkdir -p data
-for f in signals.json stats.json htf_cache.json; do git show FETCH_HEAD:$f > data/$f 2>/dev/null || rm -f data/$f; done
+          for f in signals.json stats.json htf_cache.json; do git show FETCH_HEAD:$f > data/$f 2>/dev/null || rm -f data/$f; done
       - name: Run the engine
         env:
           OANDA_TOKEN: ${{ secrets.OANDA_TOKEN }}
