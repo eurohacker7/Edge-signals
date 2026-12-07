@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Edge admin</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.card h2{font-size:18px;margin-bottom:12px}
+label{display:block;margin:10px 0 4px;color:var(--mut);font-size:13px}
+input,select,textarea{width:100%;background:#0f131b;border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+textarea{min-height:110px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.btn{background:var(--gold);color:#17120a;border:0;border-radius:10px;padding:12px 20px;font-weight:700;margin-top:14px}
+.btn.alt{background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:8px 12px;margin:0;font-weight:600;font-size:13px}
+.btn.danger{color:var(--dn)}
+.msg{padding:10px 14px;border-radius:10px;margin-bottom:14px;font-size:14px}.msg.ok{background:#123c2d;color:var(--up)}.msg.err{background:#451c24;color:#ffb3bb}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.hint{color:var(--mut);font-size:12px;margin-top:4px}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="./">edge<i>.</i></a><span class="live" id="who">admin</span></div></header>
+<main class="wrap">
+  <div id="msg"></div>
+
+  <section class="card" id="login">
+    <h2>Connect</h2>
+    <p class="hint">Paste your GitHub access token. It stays only in this browser and is sent only to GitHub.</p>
+    <label>Access token<input id="tok" type="password" autocomplete="off" placeholder="github_pat_..."></label>
+    <button class="btn" id="save">Connect</button>
+  </section>
+
+  <div id="panel" hidden>
+    <section class="card">
+      <h2>Post a signal</h2>
+      <div class="row">
+        <div><label>Symbol</label><select id="symbol"><option>XAUUSD</option><option>BTCUSD</option></select></div>
+        <div><label>Direction</label><select id="dir"><option>BUY</option><option>SELL</option></select></div>
+      </div>
+      <div class="row">
+        <div><label>Entry type</label><select id="order"><option value="market">Market (now)</option><option value="limit">Limit (waiting)</option></select></div>
+        <div><label>Type of trade</label><select id="horizon"><option value="scalp">Scalp</option><option value="intraday">Intraday</option><option value="swing">Long-term</option></select></div>
+      </div>
+      <div class="row3">
+        <div><label>Entry</label><input id="entry" inputmode="decimal"></div>
+        <div><label>Stop loss</label><input id="sl" inputmode="decimal"></div>
+        <div><label>Take profit</label><input id="tp" inputmode="decimal"></div>
+      </div>
+      <label>Why are you taking this trade? (required)</label>
+      <textarea id="reason" maxlength="1200" placeholder="Example: Price swept the Asia low, closed back inside, and the daily trend is up."></textarea>
+      <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="news" style="width:auto"> This is a news setup</label>
+      <button class="btn" id="post">Publish signal</button>
+      <p class="hint">It appears on the website about a minute after you publish.</p>
+    </section>
+
+    <section class="card">
+      <h2>My signals</h2>
+      <div id="mine"></div>
+    </section>
+    <button class="btn alt" id="out">Disconnect this browser</button>
+  </div>
+</main>
+<script>
+(() => {
+  const REPO = 'eurohacker7/Edge-signals', FILE = 'manual.json', API = 'https://api.github.com/repos/' + REPO + '/contents/' + FILE;
+  const $ = (s) => document.querySelector(s);
+  let token = '', list = [], busy = false;
+  try { token = localStorage.getItem('edge_token') || ''; } catch (e) {}
+
+  const say = (t, ok) => { const m = $('#msg'); m.textContent = ''; if (!t) return; const d = document.createElement('div'); d.className = 'msg ' + (ok ? 'ok' : 'err'); d.textContent = t; m.append(d); window.scrollTo(0, 0); };
+  const hdr = () => ({ Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' });
+  const b64 = (s) => { const b = new TextEncoder().encode(s); let x = ''; b.forEach((c) => (x += String.fromCharCode(c))); return btoa(x); };
+  const unb64 = (s) => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, '')), (c) => c.charCodeAt(0)));
+
+  async function read() {
+    const r = await fetch(API + '?ref=main&t=' + Date.now(), { headers: hdr(), cache: 'no-store' });
+    if (r.status === 404) return { sha: null, signals: [] };
+    if (r.status === 401 || r.status === 403) throw new Error('GitHub refused the token. Check that it has Contents: Read and write for Edge-signals.');
+    if (!r.ok) throw new Error('GitHub error ' + r.status);
+    const j = await r.json();
+    let signals = [];
+    try { signals = JSON.parse(unb64(j.content)).signals || []; } catch (e) {}
+    return { sha: j.sha, signals };
+  }
+  async function write(signals, sha, note) {
+    const body = { message: note, branch: 'main', content: b64(JSON.stringify({ signals }, null, 1)) };
+    if (sha) body.sha = sha;
+    const r = await fetch(API, { method: 'PUT', headers: { ...hdr(), 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    if (r.status === 409 || r.status === 422) throw new Error('conflict');
+    if (r.status === 401 || r.status === 403) throw new Error('GitHub refused the token. Check that it has Contents: Read and write for Edge-signals.');
+    if (!r.ok) throw new Error('GitHub error ' + r.status);
+  }
+  // Read the latest file, apply the change, save. Retries once if the file changed in between.
+  async function change(fn, note) {
+    if (busy) return; busy = true;
+    try {
+      for (let i = 0; i < 2; i++) {
+        const cur = await read();
+        const next = fn(cur.signals.slice());
+        try { await write(next, cur.sha, note); list = next; return true; }
+        catch (e) { if (e.message !== 'conflict' || i) throw e; }
+      }
+    } catch (e) { say(e.message.includes('conflict') ? 'The file changed while saving. Try again.' : e.message); return false; }
+    finally { busy = false; }
+  }
+
+  const num = (id) => { const v = parseFloat(String($('#' + id).value).replace(',', '.')); return Number.isFinite(v) ? v : 0; };
+  const fmt = (n) => Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 });
+
+  function draw() {
+    const box = $('#mine'); box.textContent = '';
+    if (!list.length) { const p = document.createElement('p'); p.className = 'note'; p.textContent = 'No signals yet.'; box.append(p); return; }
+    [...list].sort((a, b) => b.created - a.created).forEach((s) => {
+      const d = document.createElement('div'); d.className = 'sig ' + (s.dir === 'BUY' ? 'buy' : 'sell'); d.style.marginBottom = '12px';
+      const t = document.createElement('div'); t.className = 'sig-top';
+      const l = document.createElement('div'); const sy = document.createElement('span'); sy.className = 'sym'; sy.textContent = s.symbol; const di = document.createElement('span'); di.className = 'dir'; di.textContent = s.dir; l.append(sy, di);
+      const st = document.createElement('span'); st.className = 'b st ' + s.status; st.textContent = s.status; t.append(l, st);
+      const n = document.createElement('p'); n.className = 'note'; n.textContent = 'Entry ' + fmt(s.entry) + ' · SL ' + fmt(s.sl) + ' · TP ' + fmt(s.tp) + ' · 1:' + Number(s.rr).toFixed(1) + ' · ' + new Date(s.created * 1000).toLocaleString();
+      const r = document.createElement('p'); r.textContent = (s.reasons || [])[0] || '';
+      const a = document.createElement('div'); a.className = 'acts';
+      const mk = (label, fn, cls) => { const b = document.createElement('button'); b.className = 'btn alt ' + (cls || ''); b.textContent = label; b.addEventListener('click', fn); a.append(b); };
+      const setSt = (v) => async () => { const ok = await change((l) => { l.forEach((x) => { if (x.id === s.id) { x.status = v; x.r = v === 'won' ? x.rr : v === 'lost' ? -1 : 0; } }); return l; }, 'signal ' + s.id + ' ' + v); if (ok) { say('Updated.', true); draw(); } };
+      if (s.status === 'pending') mk('Entry hit', setSt('open'));
+      if (s.status === 'open' || s.status === 'pending') { mk('Target hit', setSt('won')); mk('Stopped out', setSt('lost')); mk('Cancel', setSt('cancelled')); }
+      mk('Delete', async () => { if (!confirm('Delete this signal?')) return; const ok = await change((l) => l.filter((x) => x.id !== s.id), 'delete ' + s.id); if (ok) { say('Deleted.', true); draw(); } }, 'danger');
+      d.append(t, n, r, a); box.append(d);
+    });
+  }
+
+  async function open() {
+    say('');
+    try {
+      const cur = await read(); list = cur.signals;
+      $('#login').hidden = true; $('#panel').hidden = false; $('#who').textContent = 'connected'; draw();
+    } catch (e) { $('#login').hidden = false; $('#panel').hidden = true; say(e.message); }
+  }
+
+  $('#save').addEventListener('click', () => {
+    token = $('#tok').value.trim(); if (!token) return say('Paste the token first.');
+    try { localStorage.setItem('edge_token', token); } catch (e) {}
+    $('#tok').value = ''; open();
+  });
+  $('#out').addEventListener('click', () => { try { localStorage.removeItem('edge_token'); } catch (e) {} token = ''; list = []; $('#panel').hidden = true; $('#login').hidden = false; $('#who').textContent = 'admin'; say('Disconnected.', true); });
+
+  $('#post').addEventListener('click', async () => {
+    const symbol = $('#symbol').value, dir = $('#dir').value, order = $('#order').value, horizon = $('#horizon').value;
+    const entry = num('entry'), sl = num('sl'), tp = num('tp'), reason = $('#reason').value.trim();
+    if (!entry || !sl || !tp) return say('Fill in entry, stop loss and take profit.');
+    if (dir === 'BUY' ? !(sl < entry && tp > entry) : !(sl > entry && tp < entry)) return say('For a BUY the stop must be below the entry and the target above. For a SELL it is the opposite.');
+    if (!reason) return say('Every signal needs a reason. Write why you are taking this trade.');
+    const rr = Math.round(Math.abs(tp - entry) / Math.abs(entry - sl) * 100) / 100, now = Math.floor(Date.now() / 1000);
+    const sig = { id: 'm' + now.toString(36) + Math.random().toString(36).slice(2, 6), source: 'manual', symbol, dir, horizon, tf: '', order, entry, sl, tp, rr, sl_pips: null, tp_pips: null,
+      score: null, grade: '', strategies: ['My analysis'], reasons: [reason], created: now, expires: now + 3 * 86400, status: order === 'limit' ? 'pending' : 'open', news: $('#news').checked };
+    const ok = await change((l) => { l.push(sig); return l; }, 'new signal ' + symbol + ' ' + dir);
+    if (ok) { ['entry', 'sl', 'tp', 'reason'].forEach((i) => ($('#' + i).value = '')); $('#news').checked = false; say('Signal published. It will show on the website in about a minute.', true); draw(); }
+  });
+
+  if (token) open();
+})();
+</script></body></html>
