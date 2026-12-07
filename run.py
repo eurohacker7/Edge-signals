@@ -67,7 +67,8 @@ def main(candles_override=None):
             continue
         open_s = [s for s in signals if s["symbol"] == sym and s["status"] in ("pending", "open")]
         recent = [s for s in signals if s["symbol"] == sym and s["created"] > now - 6 * 3600]
-        fresh, _ = engine.analyze(sym, C.SYMBOLS[sym], candles, news, open_s, recent)
+        fresh, why = engine.analyze(sym, C.SYMBOLS[sym], candles, news, open_s, recent)
+        market[sym]["why_none"] = why
         fresh = fresh[:room]
         signals += fresh
         new_all += fresh

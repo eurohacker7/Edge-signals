@@ -104,7 +104,7 @@ def analyze(sym, cfg, candles, news=None, open_signals=(), recent_signals=(), no
             raw += fn(ctx)
         except (IndexError, ZeroDivisionError, ValueError):
             continue
-    rejected = {}
+    rejected = {"setups found": len(raw)}
     good = []
     for s in raw:
         if bscore * s["dir"] < C.MIN_BIAS:
@@ -127,6 +127,7 @@ def analyze(sym, cfg, candles, news=None, open_signals=(), recent_signals=(), no
         wd = dt.datetime.fromtimestamp(ctx.now, dt.timezone.utc).weekday()
         need = C.MIN_SCORE + (C.WEEKDAY_BTC_EXTRA if (sym == "BTCUSD" and wd < 5) else 0)
         if score < need:
+            rejected["score too low"] = rejected.get("score too low", 0) + 1
             continue
         reasons = [bias_text(bparts, s["dir"])]
         reasons += s["notes"]
