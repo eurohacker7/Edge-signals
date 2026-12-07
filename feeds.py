@@ -74,6 +74,8 @@ def twelvedata(code, tf, n, end=None):
         raise RuntimeError("TWELVEDATA_KEY is not set")
     q = {"symbol": code, "interval": TD_TF[tf], "outputsize": min(n, 5000), "apikey": key, "order": "ASC", "timezone": "UTC"}
     d = _get("https://api.twelvedata.com/time_series?" + urllib.parse.urlencode(q))
+    if d.get("status") == "error" or "values" not in d:
+        raise RuntimeError(f"Twelve Data: {d.get('message', 'no data')}")
     import calendar, datetime as dt
     out = []
     for r in d.get("values", []):
@@ -84,6 +86,48 @@ def twelvedata(code, tf, n, end=None):
     return [x for x in out if x["t"] + TF_SECONDS[tf] <= now]
 
 
+CACHE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "htf_cache.json")
+HTF_REFRESH = 3300      # re-download H4/D/W/M at most about once an hour
+
+
+def _derive(c5, tf):
+    """Build M15/H1 from 5-minute candles, dropping the partial first and still-forming last candle."""
+    from ta import resample, tf_end
+    out = resample(c5, tf)
+    if out and out[0]["t"] < c5[0]["t"]:
+        out = out[1:]
+    if out and tf_end(out[-1]["t"], tf) > c5[-1]["t"] + 300:
+        out = out[:-1]
+    return out
+
+
+def twelvedata_saver(code):
+    """The free plan allows 800 requests a day, so: 1 request for 5-minute candles every run,
+    M15 and H1 built from them, and H4/D/W/M (4 requests) refreshed only about once an hour."""
+    c5 = twelvedata(code, "M5", 5000)
+    out = {"M5": c5[-C.TF_BARS["M5"]:], "M15": _derive(c5, "M15")[-C.TF_BARS["M15"]:], "H1": _derive(c5, "H1")[-C.TF_BARS["H1"]:]}
+    cache = {}
+    try:
+        with open(CACHE_FILE) as f:
+            cache = json.load(f)
+    except (OSError, ValueError):
+        pass
+    key = f"{code}"
+    entry = cache.get(key) or {}
+    if time.time() - entry.get("at", 0) > HTF_REFRESH or any(tf not in entry.get("c", {}) for tf in ("H4", "D", "W", "M")):
+        fresh = {}
+        for tf in ("H4", "D", "W", "M"):
+            fresh[tf] = twelvedata(code, tf, C.TF_BARS[tf])
+            time.sleep(1)
+        entry = {"at": int(time.time()), "c": fresh}
+        cache[key] = entry
+        os.makedirs(os.path.dirname(CACHE_FILE), exist_ok=True)
+        with open(CACHE_FILE, "w") as f:
+            json.dump(cache, f)
+    out.update(entry["c"])
+    return out
+
+
 PROVIDERS = {"binance": binance, "oanda": oanda, "twelvedata": twelvedata}
 
 
@@ -91,4 +135,6 @@ def fetch_all(sym):
     cfg = C.SYMBOLS[sym]
     fn = PROVIDERS[os.environ.get(f"PROVIDER_{sym}") or cfg["provider"]]
     code = os.environ.get(f"CODE_{sym}") or cfg["code"]
+    if fn is twelvedata:
+        return twelvedata_saver(code)
     return {tf: fn(code, tf, n) for tf, n in C.TF_BARS.items() if tf != "M1"}
