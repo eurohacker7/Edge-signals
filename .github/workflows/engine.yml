@@ -20,7 +20,8 @@ jobs:
       - name: Restore the saved signals
         run: |
           git fetch --depth=1 origin data || true
-          git checkout FETCH_HEAD -- signals.json stats.json 2>/dev/null && mkdir -p data && mv signals.json stats.json data/ || true
+          mkdir -p data
+for f in signals.json stats.json htf_cache.json; do git show FETCH_HEAD:$f > data/$f 2>/dev/null || rm -f data/$f; done
       - name: Run the engine
         env:
           OANDA_TOKEN: ${{ secrets.OANDA_TOKEN }}
