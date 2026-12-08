@@ -33,7 +33,8 @@ def setup(strategy, d, entry, sl, tf, horizon, notes, order="limit", target=None
 
 
 def fmt(x):
-    return f"{x:,.2f}"
+    a = abs(x)
+    return f"{x:,.5f}" if a < 10 else (f"{x:,.3f}" if a < 500 else f"{x:,.2f}")
 
 
 def rejection(c, d):
