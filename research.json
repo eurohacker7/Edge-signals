@@ -1,0 +1,471 @@
+{
+ "combos": [
+  {
+   "min_rr": 2.0,
+   "session": "london",
+   "min_bias": 4,
+   "min_score": 3,
+   "min_strategies": 1,
+   "horizon": "scalp",
+   "train": {
+    "n": 35,
+    "win": 34.3,
+    "avg_r": 0.64
+   },
+   "test": {
+    "n": 32,
+    "win": 31.2,
+    "avg_r": 0.19
+   }
+  },
+  {
+   "min_rr": 2.0,
+   "session": "london",
+   "min_bias": 4,
+   "min_score": 6,
+   "min_strategies": 1,
+   "horizon": "scalp",
+   "train": {
+    "n": 35,
+    "win": 34.3,
+    "avg_r": 0.64
+   },
+   "test": {
+    "n": 32,
+    "win": 31.2,
+    "avg_r": 0.19
+   }
+  },
+  {
+   "min_rr": 2.0,
+   "session": "london",
+   "min_bias": 3,
+   "min_score": 3,
+   "min_strategies": 1,
+   "horizon": "scalp",
+   "train": {
+    "n": 43,
+    "win": 34.9,
+    "avg_r": 0.55
+   },
+   "test": {
+    "n": 42,
+    "win": 31.0,
+    "avg_r": 0.17
+   }
+  },
+  {
+   "min_rr": 2.0,
+   "session": "london",
+   "min_bias": 4,
+   "min_score": 3,
+   "min_strategies": 1,
+   "horizon": "any",
+   "train": {
+    "n": 45,
+    "win": 33.3,
+    "avg_r": 0.53
+   },
+   "test": {
+    "n": 44,
+    "win": 27.3,
+    "avg_r": 0.41
+   }
+  },
+  {
+   "min_rr": 2.0,
+   "session": "london",
+   "min_bias": 4,
+   "min_score": 6,
+   "min_strategies": 1,
+   "horizon": "any",
+   "train": {
+    "n": 45,
+    "win": 33.3,
+    "avg_r": 0.53
+   },
+   "test": {
+    "n": 44,
+    "win": 27.3,
+    "avg_r": 0.41
+   }
+  },
+  {
+   "min_rr": 2.0,
+   "session": "london",
+   "min_bias": 0,
+   "min_score": 6,
+   "min_strategies": 1,
+   "horizon": "any",
+   "train": {
+    "n": 50,
+    "win": 32.0,
+    "avg_r": 0.5
+   },
+   "test": {
+    "n": 49,
+    "win": 26.5,
+    "avg_r": 0.36
+   }
+  },
+  {
+   "min_rr": 2.0,
+   "session": "london",
+   "min_bias": 0,
+   "min_score": 6,
+   "min_strategies": 1,
+   "horizon": "scalp",
+   "train": {
+    "n": 38,
+    "win": 31.6,
+    "avg_r": 0.5
+   },
+   "test": {
+    "n": 34,
+    "win": 32.4,
+    "avg_r": 0.26
+   }
+  },
+  {
+   "min_rr": 2.0,
+   "session": "london",
+   "min_bias": 2,
+   "min_score": 6,
+   "min_strategies": 1,
+   "horizon": "any",
+   "train": {
+    "n": 50,
+    "win": 32.0,
+    "avg_r": 0.5
+   },
+   "test": {
+    "n": 48,
+    "win": 27.1,
+    "avg_r": 0.39
+   }
+  },
+  {
+   "min_rr": 2.0,
+   "session": "london",
+   "min_bias": 2,
+   "min_score": 6,
+   "min_strategies": 1,
+   "horizon": "scalp",
+   "train": {
+    "n": 38,
+    "win": 31.6,
+    "avg_r": 0.5
+   },
+   "test": {
+    "n": 33,
+    "win": 33.3,
+    "avg_r": 0.3
+   }
+  },
+  {
+   "min_rr": 2.0,
+   "session": "london",
+   "min_bias": 3,
+   "min_score": 6,
+   "min_strategies": 1,
+   "horizon": "any",
+   "train": {
+    "n": 50,
+    "win": 32.0,
+    "avg_r": 0.5
+   },
+   "test": {
+    "n": 48,
+    "win": 27.1,
+    "avg_r": 0.39
+   }
+  },
+  {
+   "min_rr": 2.0,
+   "session": "london",
+   "min_bias": 3,
+   "min_score": 6,
+   "min_strategies": 1,
+   "horizon": "scalp",
+   "train": {
+    "n": 38,
+    "win": 31.6,
+    "avg_r": 0.5
+   },
+   "test": {
+    "n": 33,
+    "win": 33.3,
+    "avg_r": 0.3
+   }
+  },
+  {
+   "min_rr": 2.0,
+   "session": "london+ny",
+   "min_bias": 4,
+   "min_score": 3,
+   "min_strategies": 1,
+   "horizon": "scalp",
+   "train": {
+    "n": 66,
+    "win": 36.4,
+    "avg_r": 0.5
+   },
+   "test": {
+    "n": 46,
+    "win": 23.9,
+    "avg_r": -0.12
+   }
+  },
+  {
+   "min_rr": 3.0,
+   "session": "london",
+   "min_bias": 4,
+   "min_score": 3,
+   "min_strategies": 1,
+   "horizon": "scalp",
+   "train": {
+    "n": 26,
+    "win": 30.8,
+    "avg_r": 0.77
+   },
+   "test": {
+    "n": 21,
+    "win": 19.0,
+    "avg_r": -0.16
+   }
+  },
+  {
+   "min_rr": 3.0,
+   "session": "london",
+   "min_bias": 4,
+   "min_score": 6,
+   "min_strategies": 1,
+   "horizon": "scalp",
+   "train": {
+    "n": 26,
+    "win": 30.8,
+    "avg_r": 0.77
+   },
+   "test": {
+    "n": 21,
+    "win": 19.0,
+    "avg_r": -0.16
+   }
+  },
+  {
+   "min_rr": 3.0,
+   "session": "london+ny",
+   "min_bias": 4,
+   "min_score": 3,
+   "min_strategies": 1,
+   "horizon": "scalp",
+   "train": {
+    "n": 46,
+    "win": 32.6,
+    "avg_r": 0.66
+   },
+   "test": {
+    "n": 30,
+    "win": 16.7,
+    "avg_r": -0.29
+   }
+  },
+  {
+   "min_rr": 3.0,
+   "session": "london+ny",
+   "min_bias": 4,
+   "min_score": 6,
+   "min_strategies": 1,
+   "horizon": "scalp",
+   "train": {
+    "n": 46,
+    "win": 32.6,
+    "avg_r": 0.66
+   },
+   "test": {
+    "n": 30,
+    "win": 16.7,
+    "avg_r": -0.29
+   }
+  },
+  {
+   "min_rr": 3.0,
+   "session": "london",
+   "min_bias": 0,
+   "min_score": 6,
+   "min_strategies": 1,
+   "horizon": "any",
+   "train": {
+    "n": 39,
+    "win": 28.2,
+    "avg_r": 0.61
+   },
+   "test": {
+    "n": 38,
+    "win": 15.8,
+    "avg_r": 0.12
+   }
+  },
+  {
+   "min_rr": 3.0,
+   "session": "london",
+   "min_bias": 2,
+   "min_score": 6,
+   "min_strategies": 1,
+   "horizon": "any",
+   "train": {
+    "n": 39,
+    "win": 28.2,
+    "avg_r": 0.61
+   },
+   "test": {
+    "n": 37,
+    "win": 16.2,
+    "avg_r": 0.15
+   }
+  },
+  {
+   "min_rr": 3.0,
+   "session": "london",
+   "min_bias": 3,
+   "min_score": 6,
+   "min_strategies": 1,
+   "horizon": "any",
+   "train": {
+    "n": 39,
+    "win": 28.2,
+    "avg_r": 0.61
+   },
+   "test": {
+    "n": 37,
+    "win": 16.2,
+    "avg_r": 0.15
+   }
+  },
+  {
+   "min_rr": 3.0,
+   "session": "london",
+   "min_bias": 0,
+   "min_score": 6,
+   "min_strategies": 1,
+   "horizon": "scalp",
+   "train": {
+    "n": 29,
+    "win": 27.6,
+    "avg_r": 0.58
+   },
+   "test": {
+    "n": 24,
+    "win": 20.8,
+    "avg_r": -0.06
+   }
+  },
+  {
+   "min_rr": 3.0,
+   "session": "london",
+   "min_bias": 2,
+   "min_score": 6,
+   "min_strategies": 1,
+   "horizon": "scalp",
+   "train": {
+    "n": 29,
+    "win": 27.6,
+    "avg_r": 0.58
+   },
+   "test": {
+    "n": 23,
+    "win": 21.7,
+    "avg_r": -0.02
+   }
+  },
+  {
+   "min_rr": 3.0,
+   "session": "london",
+   "min_bias": 3,
+   "min_score": 6,
+   "min_strategies": 1,
+   "horizon": "scalp",
+   "train": {
+    "n": 29,
+    "win": 27.6,
+    "avg_r": 0.58
+   },
+   "test": {
+    "n": 23,
+    "win": 21.7,
+    "avg_r": -0.02
+   }
+  },
+  {
+   "min_rr": 3.0,
+   "session": "london",
+   "min_bias": 4,
+   "min_score": 3,
+   "min_strategies": 1,
+   "horizon": "any",
+   "train": {
+    "n": 33,
+    "win": 27.3,
+    "avg_r": 0.56
+   },
+   "test": {
+    "n": 32,
+    "win": 15.6,
+    "avg_r": 0.18
+   }
+  },
+  {
+   "min_rr": 3.0,
+   "session": "london",
+   "min_bias": 4,
+   "min_score": 6,
+   "min_strategies": 1,
+   "horizon": "any",
+   "train": {
+    "n": 33,
+    "win": 27.3,
+    "avg_r": 0.56
+   },
+   "test": {
+    "n": 32,
+    "win": 15.6,
+    "avg_r": 0.18
+   }
+  }
+ ],
+ "raw_rr2": {
+  "all": {
+   "n": 1014,
+   "win": 25.4,
+   "avg_r": 0.12
+  },
+  "first_half": {
+   "n": 490,
+   "win": 26.3,
+   "avg_r": -0.02
+  },
+  "second_half": {
+   "n": 524,
+   "win": 24.6,
+   "avg_r": 0.25
+  }
+ },
+ "raw_rr3": {
+  "all": {
+   "n": 694,
+   "win": 19.5,
+   "avg_r": 0.12
+  },
+  "first_half": {
+   "n": 321,
+   "win": 19.0,
+   "avg_r": -0.1
+  },
+  "second_half": {
+   "n": 373,
+   "win": 19.8,
+   "avg_r": 0.32
+  }
+ },
+ "days": 730
+}

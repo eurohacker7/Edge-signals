@@ -1,0 +1,30 @@
+
+=== minimum RR 1:2: 1014 raw trades ===
+london     bias>=4 score>=3 strats>=1 scalp    | train n=35 win=34.3% avgR=0.64 | TEST n=32 win=31.2% avgR=0.19
+london     bias>=4 score>=6 strats>=1 scalp    | train n=35 win=34.3% avgR=0.64 | TEST n=32 win=31.2% avgR=0.19
+london     bias>=3 score>=3 strats>=1 scalp    | train n=43 win=34.9% avgR=0.55 | TEST n=42 win=31.0% avgR=0.17
+london     bias>=4 score>=3 strats>=1 any      | train n=45 win=33.3% avgR=0.53 | TEST n=44 win=27.3% avgR=0.41
+london     bias>=4 score>=6 strats>=1 any      | train n=45 win=33.3% avgR=0.53 | TEST n=44 win=27.3% avgR=0.41
+london     bias>=0 score>=6 strats>=1 any      | train n=50 win=32.0% avgR=0.5 | TEST n=49 win=26.5% avgR=0.36
+london     bias>=0 score>=6 strats>=1 scalp    | train n=38 win=31.6% avgR=0.5 | TEST n=34 win=32.4% avgR=0.26
+london     bias>=2 score>=6 strats>=1 any      | train n=50 win=32.0% avgR=0.5 | TEST n=48 win=27.1% avgR=0.39
+london     bias>=2 score>=6 strats>=1 scalp    | train n=38 win=31.6% avgR=0.5 | TEST n=33 win=33.3% avgR=0.3
+london     bias>=3 score>=6 strats>=1 any      | train n=50 win=32.0% avgR=0.5 | TEST n=48 win=27.1% avgR=0.39
+london     bias>=3 score>=6 strats>=1 scalp    | train n=38 win=31.6% avgR=0.5 | TEST n=33 win=33.3% avgR=0.3
+london+ny  bias>=4 score>=3 strats>=1 scalp    | train n=66 win=36.4% avgR=0.5 | TEST n=46 win=23.9% avgR=-0.12
+
+=== minimum RR 1:3: 694 raw trades ===
+london     bias>=4 score>=3 strats>=1 scalp    | train n=26 win=30.8% avgR=0.77 | TEST n=21 win=19.0% avgR=-0.16
+london     bias>=4 score>=6 strats>=1 scalp    | train n=26 win=30.8% avgR=0.77 | TEST n=21 win=19.0% avgR=-0.16
+london+ny  bias>=4 score>=3 strats>=1 scalp    | train n=46 win=32.6% avgR=0.66 | TEST n=30 win=16.7% avgR=-0.29
+london+ny  bias>=4 score>=6 strats>=1 scalp    | train n=46 win=32.6% avgR=0.66 | TEST n=30 win=16.7% avgR=-0.29
+london     bias>=0 score>=6 strats>=1 any      | train n=39 win=28.2% avgR=0.61 | TEST n=38 win=15.8% avgR=0.12
+london     bias>=2 score>=6 strats>=1 any      | train n=39 win=28.2% avgR=0.61 | TEST n=37 win=16.2% avgR=0.15
+london     bias>=3 score>=6 strats>=1 any      | train n=39 win=28.2% avgR=0.61 | TEST n=37 win=16.2% avgR=0.15
+london     bias>=0 score>=6 strats>=1 scalp    | train n=29 win=27.6% avgR=0.58 | TEST n=24 win=20.8% avgR=-0.06
+london     bias>=2 score>=6 strats>=1 scalp    | train n=29 win=27.6% avgR=0.58 | TEST n=23 win=21.7% avgR=-0.02
+london     bias>=3 score>=6 strats>=1 scalp    | train n=29 win=27.6% avgR=0.58 | TEST n=23 win=21.7% avgR=-0.02
+london     bias>=4 score>=3 strats>=1 any      | train n=33 win=27.3% avgR=0.56 | TEST n=32 win=15.6% avgR=0.18
+london     bias>=4 score>=6 strats>=1 any      | train n=33 win=27.3% avgR=0.56 | TEST n=32 win=15.6% avgR=0.18
+
+days covered: 730
