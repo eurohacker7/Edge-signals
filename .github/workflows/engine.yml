@@ -1,0 +1,46 @@
+name: signal-engine
+on:
+  schedule:
+    - cron: "*/5 * * * *"      # GitHub's shortest allowed interval
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: engine
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Use the newest uploaded copies (phone uploads add " (1)" to names)
+        shell: bash
+        run: |
+          shopt -s nullglob
+          printf '%s\n' *\ \(*\).py | sort -V | while IFS= read -r f; do
+            [ -n "$f" ] || continue
+            mv -f "$f" "${f%% \(*}.py"
+          done
+      - name: Restore the saved signals (kept on the 'data' branch)
+        run: |
+          git fetch --depth=1 origin data || true
+          mkdir -p data
+          for f in signals.json stats.json htf_cache.json; do git show FETCH_HEAD:$f > data/$f 2>/dev/null || rm -f data/$f; done
+      - name: Run the engine
+        env:
+          OANDA_TOKEN: ${{ secrets.OANDA_TOKEN }}
+          OANDA_HOST: ${{ secrets.OANDA_HOST }}
+          TWELVEDATA_KEY: ${{ secrets.TWELVEDATA_KEY }}
+          PROVIDER_XAUUSD: ${{ vars.PROVIDER_XAUUSD }}
+          CODE_XAUUSD: ${{ vars.CODE_XAUUSD }}
+        run: python run.py
+      - name: Publish results
+        run: |
+          mkdir /tmp/pub && cp data/*.json /tmp/pub/ && (cp backtest.json /tmp/pub/ 2>/dev/null || true)
+          cd /tmp/pub && git init -q && git checkout -q -b data && git add . \
+            && git -c user.name=signal-bot -c user.email=bot@users.noreply.github.com commit -qm "update" \
+            && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data
