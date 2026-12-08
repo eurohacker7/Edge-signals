@@ -1,0 +1,10 @@
+971 raw trades over 730 days (min 1:2). Exits: fixed=original target, tp15/tp2=target 1.5R/2R, be1=stop to breakeven at +1R, half=bank half at +1R then breakeven
+newyork b>=0 sc>=3 crt=1 any      all     sl=20-35 exit=fixed | P1 n=28 win=29% R=0.4 | P2 n=29 win=28% R=0.4 | EXAM n=29 win=17% R=-0.27
+newyork b>=0 sc>=3 crt=0 any      all     sl=20-35 exit=fixed | P1 n=30 win=27% R=0.3 | P2 n=32 win=28% R=0.38 | EXAM n=30 win=17% R=-0.3
+newyork b>=2 sc>=3 crt=0 any      all     sl=20-35 exit=fixed | P1 n=19 win=32% R=0.55 | P2 n=26 win=31% R=0.21 | EXAM n=17 win=24% R=0.12
+newyork b>=2 sc>=3 crt=1 any      all     sl=20-35 exit=fixed | P1 n=18 win=33% R=0.64 | P2 n=23 win=30% R=0.21 | EXAM n=17 win=24% R=0.12
+newyork b>=0 sc>=6 crt=1 any      all     sl=any   exit=fixed | P1 n=26 win=27% R=0.19 | P2 n=25 win=36% R=0.42 | EXAM n=13 win=0% R=-1.02
+newyork b>=0 sc>=6 crt=0 any      all     sl=any   exit=fixed | P1 n=29 win=28% R=0.17 | P2 n=30 win=37% R=0.44 | EXAM n=13 win=0% R=-1.02
+newyork b>=2 sc>=3 crt=0 any      all     sl=any   exit=tp2   | P1 n=49 win=43% R=0.2 | P2 n=44 win=41% R=0.14 | EXAM n=35 win=31% R=-0.15
+newyork b>=0 sc>=6 crt=1 any      midweek sl=any   exit=tp2   | P1 n=15 win=40% R=0.12 | P2 n=12 win=42% R=0.14 | EXAM n=9 win=22% R=-0.42
+candidates passing the first two periods: 11
