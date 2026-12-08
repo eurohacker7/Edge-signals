@@ -1,25 +1,17 @@
 
-=== EURUSD: 174957 candles, 730 days, 20 raw trades ===
-london     ~0.04/week | year1 n=4 win=0.0% R=-1.02 | year2 n=0 win=None% R=None | fail
-newyork    ~0.02/week | year1 n=2 win=0.0% R=-1.03 | year2 n=0 win=None% R=None | fail
-london+ny  ~0.06/week | year1 n=6 win=0.0% R=-1.02 | year2 n=0 win=None% R=None | fail
+=== EURUSD: 175096 candles, 730 days, 526 raw trades ===
+london     ~0.41/week | year1 n=29 win=34.5% R=0.16 | year2 n=14 win=35.7% R=0.14 | PASS
+newyork    ~0.28/week | year1 n=21 win=14.3% R=-0.64 | year2 n=8 win=25.0% R=0.59 | fail
+london+ny  ~0.69/week | year1 n=50 win=26.0% R=-0.18 | year2 n=22 win=31.8% R=0.3 | fail
 
-=== GBPUSD: 175596 candles, 730 days, 12 raw trades ===
-london     ~0.01/week | year1 n=1 win=0.0% R=-1.04 | year2 n=0 win=None% R=None | fail
-newyork    ~0.03/week | year1 n=3 win=33.3% R=-0.03 | year2 n=0 win=None% R=None | fail
-london+ny  ~0.04/week | year1 n=4 win=25.0% R=-0.29 | year2 n=0 win=None% R=None | fail
+=== GBPUSD: 175735 candles, 730 days, 418 raw trades ===
+london     ~0.33/week | year1 n=19 win=10.5% R=-0.67 | year2 n=15 win=6.7% R=-0.92 | fail
+newyork    ~0.26/week | year1 n=18 win=16.7% R=-0.47 | year2 n=9 win=11.1% R=-0.65 | fail
+london+ny  ~0.58/week | year1 n=37 win=13.5% R=-0.57 | year2 n=24 win=8.3% R=-0.82 | fail
 
-=== USDJPY: 175296 candles, 730 days, 29 raw trades ===
-london     ~0.0/week | year1 n=0 win=None% R=None | year2 n=0 win=None% R=None | fail
-newyork    ~0.02/week | year1 n=2 win=50.0% R=0.48 | year2 n=0 win=None% R=None | fail
-london+ny  ~0.02/week | year1 n=2 win=50.0% R=0.48 | year2 n=0 win=None% R=None | fail
+=== USDJPY: 175435 candles, 730 days, 894 raw trades ===
+london     ~0.36/week | year1 n=22 win=22.7% R=-0.2 | year2 n=16 win=18.8% R=-0.53 | fail
+newyork    ~0.43/week | year1 n=28 win=35.7% R=0.39 | year2 n=17 win=17.6% R=0.05 | PASS
+london+ny  ~0.8/week | year1 n=50 win=30.0% R=0.13 | year2 n=33 win=18.2% R=-0.23 | fail
 
-=== AUDUSD: 175550 candles, 730 days, 52 raw trades ===
-london     ~0.05/week | year1 n=2 win=0.0% R=-1.05 | year2 n=3 win=0.0% R=-1.05 | fail
-newyork    ~0.03/week | year1 n=1 win=0.0% R=-1.04 | year2 n=2 win=0.0% R=-1.06 | fail
-london+ny  ~0.08/week | year1 n=3 win=0.0% R=-1.05 | year2 n=5 win=0.0% R=-1.05 | fail
-
-=== ETHUSD: 210383 candles, 730 days, 1834 raw trades ===
-london     ~0.81/week | year1 n=51 win=19.6% R=-0.47 | year2 n=34 win=23.5% R=-0.16 | fail
-newyork    ~0.7/week | year1 n=50 win=20.0% R=-0.26 | year2 n=23 win=21.7% R=-0.06 | fail
-london+ny  ~1.51/week | year1 n=101 win=19.8% R=-0.37 | year2 n=57 win=22.8% R=-0.12 | fail
+AUDUSD: not enough history (0 candles), skipped
