@@ -1,0 +1,37 @@
+{
+ "updated": 1797713100,
+ "signals": [],
+ "market": {
+  "XAUUSD": {
+   "price": 3653.97342,
+   "bias": -5.0,
+   "bias_parts": {
+    "M": -1,
+    "W": -1,
+    "D": -1,
+    "H4": -1,
+    "H1": 0
+   },
+   "as_of": 1797713100,
+   "why_none": {}
+  },
+  "BTCUSD": {
+   "price": 47041.87,
+   "bias": 0.0,
+   "bias_parts": {
+    "M": 0,
+    "W": 1,
+    "D": -1,
+    "H4": 1,
+    "H1": -1
+   },
+   "as_of": 1797713100,
+   "why_none": {
+    "setups found": 1,
+    "against higher-timeframe bias": 1
+   }
+  }
+ },
+ "upcoming_news": [],
+ "errors": {}
+}
