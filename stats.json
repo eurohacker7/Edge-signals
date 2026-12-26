@@ -1,0 +1,57 @@
+{
+ "all": {
+  "trades": 3,
+  "wins": 1,
+  "losses": 2,
+  "win_rate": 33.3,
+  "avg_r": 0.55,
+  "total_r": 1.6
+ },
+ "by_symbol": {
+  "XAUUSD": {
+   "trades": 3,
+   "wins": 1,
+   "losses": 2,
+   "win_rate": 33.3,
+   "avg_r": 0.55,
+   "total_r": 1.6
+  }
+ },
+ "by_strategy": {
+  "CRT": {
+   "trades": 3,
+   "wins": 1,
+   "losses": 2,
+   "win_rate": 33.3,
+   "avg_r": 0.55,
+   "total_r": 1.6
+  }
+ },
+ "by_horizon": {
+  "scalp": {
+   "trades": 1,
+   "wins": 0,
+   "losses": 1,
+   "win_rate": 0.0,
+   "avg_r": -1.1,
+   "total_r": -1.1
+  },
+  "intraday": {
+   "trades": 1,
+   "wins": 0,
+   "losses": 1,
+   "win_rate": 0.0,
+   "avg_r": -1.07,
+   "total_r": -1.1
+  },
+  "swing": {
+   "trades": 1,
+   "wins": 1,
+   "losses": 0,
+   "win_rate": 100.0,
+   "avg_r": 3.82,
+   "total_r": 3.8
+  }
+ },
+ "unfilled": 0
+}
