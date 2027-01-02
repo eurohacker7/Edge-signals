@@ -1,0 +1,266 @@
+{
+ "updated": 1798915200,
+ "signals": [
+  {
+   "id": "8ee0a4adb6",
+   "symbol": "XAUUSD",
+   "dir": "SELL",
+   "horizon": "scalp",
+   "tf": "M15",
+   "strategies": [
+    "CRT"
+   ],
+   "order": "market",
+   "entry": 3597.82,
+   "sl": 3600.94,
+   "tp": 3588.6,
+   "rr": 2.95,
+   "sl_pips": 31.2,
+   "tp_pips": 92.1,
+   "score": 8.0,
+   "bias": 6.0,
+   "grade": "C",
+   "reasons": [
+    "Top-down bias: Monthly bearish, Weekly bearish, Daily bearish, 4-hour bearish, 1-hour bearish (5 of 5 timeframes agree with this trade).",
+    "CRT on M15: the last M15 candle swept above the previous candle's high (3,599.27) and closed back inside its range. Expecting price to travel to the previous candle's low (3,591.93).",
+    "Risk: stop 3.12141 (31 pips) vs target 9.21249 (92 pips) = 1:3.0. Target is the H4 swing low at 3,588.60."
+   ],
+   "created": 1797923700,
+   "expires": 1797934500,
+   "status": "lost",
+   "source": "engine",
+   "news": false,
+   "filled_at": 1797923700,
+   "closed_at": 1797923700,
+   "r": -1.1
+  },
+  {
+   "id": "99a62d7ef3",
+   "symbol": "XAUUSD",
+   "dir": "SELL",
+   "horizon": "intraday",
+   "tf": "H1",
+   "strategies": [
+    "CRT"
+   ],
+   "order": "market",
+   "entry": 3595.38,
+   "sl": 3599.98,
+   "tp": 3583.2,
+   "rr": 2.65,
+   "sl_pips": 46.0,
+   "tp_pips": 121.8,
+   "score": 7.0,
+   "bias": 5.0,
+   "grade": "C",
+   "reasons": [
+    "Top-down bias: Monthly bearish, Weekly bearish, Daily bearish, 4-hour bearish, 1-hour unclear (4 of 5 timeframes agree with this trade).",
+    "CRT on H1: the last H1 candle swept above the previous candle's high (3,599.06) and closed back inside its range. Expecting price to travel to the previous candle's low (3,583.20).",
+    "Risk: stop 4.59965 (46 pips) vs target 12.178 (122 pips) = 1:2.6. Target is the opposite side of the range / liquidity."
+   ],
+   "created": 1798009200,
+   "expires": 1798052400,
+   "status": "lost",
+   "source": "engine",
+   "news": false,
+   "filled_at": 1798009200,
+   "closed_at": 1798009200,
+   "r": -1.07
+  },
+  {
+   "id": "7242833de1",
+   "symbol": "XAUUSD",
+   "dir": "SELL",
+   "horizon": "swing",
+   "tf": "H4",
+   "strategies": [
+    "CRT"
+   ],
+   "order": "market",
+   "entry": 3608.25,
+   "sl": 3613.18,
+   "tp": 3589.12,
+   "rr": 3.88,
+   "sl_pips": 49.3,
+   "tp_pips": 191.3,
+   "score": 7.0,
+   "bias": 5.0,
+   "grade": "C",
+   "reasons": [
+    "Top-down bias: Monthly bearish, Weekly bearish, Daily bearish, 4-hour bearish, 1-hour unclear (4 of 5 timeframes agree with this trade).",
+    "CRT on H4: the last H4 candle swept above the previous candle's high (3,608.68) and closed back inside its range. Expecting price to travel to the previous candle's low (3,589.12).",
+    "Risk: stop 4.93401 (49 pips) vs target 19.128 (191 pips) = 1:3.9. Target is the opposite side of the range / liquidity."
+   ],
+   "created": 1798012500,
+   "expires": 1798142100,
+   "status": "won",
+   "source": "engine",
+   "news": false,
+   "filled_at": 1798012500,
+   "closed_at": 1798033200,
+   "r": 3.82
+  },
+  {
+   "id": "c5dcc97583",
+   "symbol": "XAUUSD",
+   "dir": "SELL",
+   "horizon": "scalp",
+   "tf": "M15",
+   "strategies": [
+    "CRT"
+   ],
+   "order": "limit",
+   "entry": 3603.44,
+   "sl": 3607.29,
+   "tp": 3594.45,
+   "rr": 2.33,
+   "sl_pips": 38.5,
+   "tp_pips": 89.9,
+   "score": 8.0,
+   "bias": 6.0,
+   "grade": "C",
+   "reasons": [
+    "Top-down bias: Monthly bearish, Weekly bearish, Daily bearish, 4-hour bearish, 1-hour bearish (5 of 5 timeframes agree with this trade).",
+    "CRT on M15: the last M15 candle swept above the previous candle's high (3,604.27) and closed back inside its range. Expecting price to travel to the previous candle's low (3,598.29).",
+    "Risk: stop 3.85045 (39 pips) vs target 8.99013 (90 pips) = 1:2.3. Target is the H1 swing low at 3,594.45."
+   ],
+   "created": 1798448400,
+   "expires": 1798459200,
+   "status": "won",
+   "source": "engine",
+   "news": false,
+   "filled_at": 1798449600,
+   "closed_at": 1798459800,
+   "r": 2.25
+  },
+  {
+   "id": "360783b727",
+   "symbol": "XAUUSD",
+   "dir": "SELL",
+   "horizon": "intraday",
+   "tf": "H1",
+   "strategies": [
+    "CRT"
+   ],
+   "order": "limit",
+   "entry": 3568.31,
+   "sl": 3572.76,
+   "tp": 3553.74,
+   "rr": 3.28,
+   "sl_pips": 44.5,
+   "tp_pips": 145.7,
+   "score": 8.0,
+   "bias": 6.0,
+   "grade": "C",
+   "reasons": [
+    "Top-down bias: Monthly bearish, Weekly bearish, Daily bearish, 4-hour bearish, 1-hour bearish (5 of 5 timeframes agree with this trade).",
+    "CRT on H1: the last H1 candle swept above the previous candle's high (3,567.73) and closed back inside its range. Expecting price to travel to the previous candle's low (3,553.74).",
+    "Risk: stop 4.44517 (44 pips) vs target 14.573 (146 pips) = 1:3.3. Target is the opposite side of the range / liquidity."
+   ],
+   "created": 1798614000,
+   "expires": 1798657200,
+   "status": "cancelled",
+   "source": "engine",
+   "news": false
+  },
+  {
+   "id": "0cbb7590e3",
+   "symbol": "XAUUSD",
+   "dir": "SELL",
+   "horizon": "scalp",
+   "tf": "M15",
+   "strategies": [
+    "CRT"
+   ],
+   "order": "limit",
+   "entry": 3549.3,
+   "sl": 3551.55,
+   "tp": 3537.44,
+   "rr": 5.27,
+   "sl_pips": 22.5,
+   "tp_pips": 118.6,
+   "score": 8.0,
+   "bias": 5.0,
+   "grade": "C",
+   "reasons": [
+    "Top-down bias: Monthly bearish, Weekly bearish, Daily bearish, 4-hour bearish, 1-hour unclear (4 of 5 timeframes agree with this trade).",
+    "CRT on M15: the last M15 candle swept above the previous candle's high (3,550.76) and closed back inside its range. Expecting price to travel to the previous candle's low (3,547.61).",
+    "Risk: stop 2.25038 (23 pips) vs target 11.859 (119 pips) = 1:5.3. Target is the H1 swing low at 3,537.44."
+   ],
+   "created": 1798626000,
+   "expires": 1798636800,
+   "status": "won",
+   "source": "engine",
+   "news": false,
+   "filled_at": 1798627200,
+   "closed_at": 1798631400,
+   "r": 5.14
+  },
+  {
+   "id": "40b431caf1",
+   "symbol": "XAUUSD",
+   "dir": "SELL",
+   "horizon": "scalp",
+   "tf": "M15",
+   "strategies": [
+    "MSNR"
+   ],
+   "order": "market",
+   "entry": 3552.91,
+   "sl": 3556.37,
+   "tp": 3542.38,
+   "rr": 3.04,
+   "sl_pips": 34.6,
+   "tp_pips": 105.3,
+   "score": 6.0,
+   "bias": 4.0,
+   "grade": "C",
+   "reasons": [
+    "Top-down bias: Monthly bearish, Weekly bearish, Daily bearish, 4-hour bearish, 1-hour bullish (4 of 5 timeframes agree with this trade).",
+    "MSNR: fresh H4 gap level at 3,549.71 was not touched by any wick before. Price reacted down from it on M15 (rejection candle).",
+    "Risk: stop 3.46466 (35 pips) vs target 10.525 (105 pips) = 1:3.0. Target is the fresh D MSNR level at 3,542.38."
+   ],
+   "created": 1798715100,
+   "expires": 1798725900,
+   "status": "lost",
+   "source": "engine",
+   "news": false,
+   "filled_at": 1798715100,
+   "closed_at": 1798715700,
+   "r": -1.09
+  }
+ ],
+ "market": {
+  "XAUUSD": {
+   "price": 3575.96131,
+   "bias": -2.5,
+   "bias_parts": {
+    "M": -1,
+    "W": -1,
+    "D": -1,
+    "H4": 0,
+    "H1": 1
+   },
+   "as_of": 1798915200,
+   "why_none": {}
+  },
+  "BTCUSD": {
+   "price": 47426.26,
+   "bias": -2.0,
+   "bias_parts": {
+    "M": -1,
+    "W": 0,
+    "D": 1,
+    "H4": -1,
+    "H1": -1
+   },
+   "as_of": 1798915200,
+   "why_none": {
+    "setups found": 2,
+    "against higher-timeframe bias": 2
+   }
+  }
+ },
+ "upcoming_news": [],
+ "errors": {}
+}
